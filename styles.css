@@ -1,13 +1,14 @@
 :root {
-  --ink: #14221f;
-  --muted: #5b6b66;
-  --paper: #f4f1ea;
-  --white: #fffcf7;
-  --teal: #1b5c52;
-  --teal-dark: #123f39;
-  --line: #d8d2c6;
-  --accent: #b85c3c;
-  --shadow: 0 18px 40px rgba(18, 63, 57, 0.08);
+  --brand: #2d3097;
+  --brand-dark: #1f2270;
+  --brand-soft: #eef0fa;
+  --accent: #00a8e4;
+  --ink: #000000;
+  --muted: #4a4a55;
+  --paper: #f5f6fb;
+  --white: #ffffff;
+  --line: #dcdfee;
+  --shadow: 0 18px 40px rgba(45, 48, 151, 0.1);
 }
 
 * {
@@ -45,7 +46,7 @@ a {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(244, 241, 234, 0.92);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
 }
@@ -65,7 +66,11 @@ a {
   line-height: 1.1;
 }
 
-.wordmark span {
+.brand-lockup-text {
+  display: block;
+}
+
+.wordmark .brand-lockup-text > span {
   display: block;
   font-family: Outfit, sans-serif;
   font-size: 0.68rem;
@@ -86,7 +91,7 @@ a {
 }
 
 .site-nav a:hover {
-  color: var(--teal);
+  color: var(--brand);
 }
 
 .menu-toggle {
@@ -139,7 +144,8 @@ a {
 
 h1,
 h2,
-h3 {
+h3,
+h4 {
   font-family: "Cormorant Garamond", Georgia, serif;
   font-weight: 600;
   line-height: 1.15;
@@ -183,12 +189,12 @@ h2 {
 }
 
 .btn-primary {
-  background: var(--teal);
+  background: var(--brand);
   color: var(--white);
 }
 
 .btn-primary:hover {
-  background: var(--teal-dark);
+  background: var(--brand-dark);
 }
 
 .btn-ghost {
@@ -198,7 +204,7 @@ h2 {
 
 .strip {
   border-block: 1px solid var(--line);
-  background: #efeae1;
+  background: var(--brand-soft);
 }
 
 .strip-grid {
@@ -251,7 +257,7 @@ h2 {
   place-items: center;
   min-height: 280px;
   padding: 24px;
-  background: linear-gradient(180deg, #fbfaf6, #eee8dc);
+  background: linear-gradient(180deg, #ffffff, var(--brand-soft));
 }
 
 .product-image img {
@@ -266,7 +272,7 @@ h2 {
 
 .tag {
   margin: 0 0 8px;
-  color: var(--teal);
+  color: var(--brand);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -285,17 +291,17 @@ h2 {
 }
 
 .about {
-  background: var(--teal-dark);
-  color: #f3efe6;
+  background: var(--brand);
+  color: #ffffff;
 }
 
 .about .eyebrow {
-  color: #e0b08a;
+  color: var(--accent);
 }
 
 .about p,
 .about-notes p {
-  color: #c9d4d0;
+  color: #ccd0f0;
 }
 
 .about-notes {
@@ -334,7 +340,7 @@ h2 {
 .ceo-letter {
   margin: 0;
   padding: 8px 0 0 28px;
-  border-left: 3px solid var(--teal);
+  border-left: 3px solid var(--brand);
 }
 
 .ceo-letter p {
@@ -366,7 +372,7 @@ h2 {
 }
 
 .contact-meta a:hover {
-  color: var(--teal);
+  color: var(--brand);
 }
 
 .contact-actions {
@@ -387,8 +393,8 @@ h2 {
 
 .contact-card:hover {
   transform: translateY(-3px);
-  border-color: var(--teal);
-  box-shadow: 0 22px 45px rgba(18, 63, 57, 0.12);
+  border-color: var(--brand);
+  box-shadow: 0 22px 45px rgba(45, 48, 151, 0.16);
 }
 
 .contact-card-icon {
@@ -406,8 +412,8 @@ h2 {
 }
 
 .contact-card-icon.phone {
-  background: #e8f2f1;
-  color: var(--teal);
+  background: var(--brand-soft);
+  color: var(--brand);
 }
 
 .contact-card h3 {
@@ -450,12 +456,12 @@ h2 {
 }
 
 .btn-call {
-  background: var(--teal);
+  background: var(--brand);
   color: var(--white);
 }
 
 .btn-call:hover {
-  background: var(--teal-dark);
+  background: var(--brand-dark);
   color: var(--white);
 }
 
@@ -564,4 +570,188 @@ h2 {
     bottom: 18px;
     right: 18px;
   }
+}
+
+/* ---- Logo lockup ---- */
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 54px;
+  height: 54px;
+  flex: none;
+  object-fit: contain;
+}
+
+.footer-row .brand-mark {
+  width: 46px;
+  height: 46px;
+}
+
+/* ---- Product categories ---- */
+.product-category + .product-category {
+  margin-top: 56px;
+}
+
+.category-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 22px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--line);
+}
+
+.category-head h3 {
+  margin: 0;
+  font-size: 1.6rem;
+  color: var(--brand);
+}
+
+.category-head span {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.product-grid {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.product-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.product-image {
+  height: 220px;
+  min-height: 0;
+  align-content: center;
+}
+
+.product-image img {
+  max-height: 200px;
+}
+
+/* Placeholder tile for products with no photograph yet */
+.product-image.is-placeholder {
+  background: linear-gradient(150deg, var(--brand), var(--brand-dark));
+  padding: 20px;
+}
+
+.placeholder-mark {
+  display: grid;
+  place-items: center;
+  gap: 6px;
+  text-align: center;
+  color: #ffffff;
+}
+
+.placeholder-mark strong {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 2.1rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.placeholder-mark span {
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.strength-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.strength-list li {
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+/* ---- Contact / addresses ---- */
+
+.address-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.address-card {
+  padding: 20px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--brand);
+  border-radius: 16px;
+}
+
+.address-card h3 {
+  margin: 0 0 6px;
+  font-family: Outfit, sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+
+.address-card p {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.98rem;
+}
+
+@media (max-width: 720px) {
+  .address-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-mark {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+.product-body h4 {
+  margin: 0 0 4px;
+  font-size: 1.45rem;
+}
+
+.contact-btn + .contact-btn {
+  margin-top: 10px;
+}
+
+.btn-call-alt {
+  background: transparent;
+  color: var(--brand);
+  border: 1px solid var(--brand);
+}
+
+.btn-call-alt:hover {
+  background: var(--brand-soft);
+  color: var(--brand);
 }
