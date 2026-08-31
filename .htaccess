@@ -1,0 +1,51 @@
+# Zencure Pharmaceuticals — server configuration
+# This repository is deployed straight into the web root, so anything tracked
+# here is publicly reachable unless it is blocked below.
+
+# ---- Directory index -------------------------------------------------------
+DirectoryIndex default.php index.php index.html
+
+# ---- Keep internal source material out of the public site ------------------
+# The requirements document and the source product catalogue are working files,
+# not site content. Serving them would expose internal notes and a 10 MB PDF.
+RedirectMatch 404 ^/docs/
+RedirectMatch 404 ^/assets/all in one\.pdf$
+RedirectMatch 404 ^/README\.md$
+
+<FilesMatch "\.(docx?|xlsx?|psd|ai|sketch)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Never serve the git metadata
+RedirectMatch 404 ^/\.git
+
+# ---- Compression -----------------------------------------------------------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml
+  AddOutputFilterByType DEFLATE application/javascript application/json
+  AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# ---- Caching ---------------------------------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg              "access plus 1 year"
+  ExpiresByType image/png               "access plus 1 year"
+  ExpiresByType image/x-icon            "access plus 1 year"
+  ExpiresByType image/vnd.microsoft.icon "access plus 1 year"
+  ExpiresByType text/css                "access plus 1 month"
+  ExpiresByType text/html               "access plus 0 seconds"
+</IfModule>
+
+# ---- Security headers ------------------------------------------------------
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
