@@ -3,7 +3,7 @@
 # here is publicly reachable unless it is blocked below.
 
 # ---- Directory index -------------------------------------------------------
-DirectoryIndex default.php index.php index.html
+DirectoryIndex index.html default.php index.php
 
 # ---- Keep internal source material out of the public site ------------------
 # The requirements document and the source product catalogue are working files,
