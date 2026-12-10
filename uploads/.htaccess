@@ -1,0 +1,13 @@
+# Product images uploaded from /admin/. Only image files may be requested, so
+# nothing else in this folder (e.g. a smuggled .php file) can ever be run.
+# Uploads are already content-checked and renamed to random .jpg/.png/.webp
+# names; this is a second line of defence.
+<FilesMatch "(?i)^(?!.*\.(jpe?g|png|webp)$).+$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
