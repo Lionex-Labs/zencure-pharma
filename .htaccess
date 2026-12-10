@@ -3,11 +3,18 @@
 # here is publicly reachable unless it is blocked below.
 
 # ---- Directory index -------------------------------------------------------
-DirectoryIndex index.html default.php index.php
+DirectoryIndex index.php index.html
+
+# The home page used to be a static index.html; it is now index.php so the
+# product list can be edited from /admin/. Send old links to the canonical URL.
+RedirectMatch 301 ^/index\.html$ /
 
 # ---- Keep internal source material out of the public site ------------------
 # The requirements document and the source product catalogue are working files,
 # not site content. Serving them would expose internal notes and a 10 MB PDF.
+# includes/ (PHP library + admin password hash), storage/ (admin-edited data,
+# login lockouts), data/ (seed catalogue) and tests/ are server-side only.
+RedirectMatch 404 ^/(includes|storage|data|tests)(/|$)
 RedirectMatch 404 ^/docs/
 RedirectMatch 404 ^/assets/all in one\.pdf$
 RedirectMatch 404 ^/README\.md$

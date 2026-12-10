@@ -1,2 +1,10 @@
 # Office lock files
 ~$*
+
+# Admin panel runtime data — lives only on the server so Git deploys
+# never overwrite the client's edits.
+/includes/config.php
+/storage/*
+!/storage/.htaccess
+/uploads/products/*
+!/uploads/products/.gitkeep
