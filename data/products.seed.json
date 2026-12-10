@@ -1,0 +1,222 @@
+[
+  {
+    "id": "ce-bactum",
+    "name": "Ce-Bactum",
+    "category": "anti-infectives",
+    "generic": "Cefoperazone Sodium + Sulbactam Sodium",
+    "strengths": ["2 gm", "I.M / I.V"],
+    "description": "Broad-spectrum beta-lactam combination for I.M. or I.V. administration in serious bacterial infection.",
+    "image": "assets/ce-bactun.jpeg",
+    "alt": "Ce-Bactum 2gm cefoperazone and sulbactam injection carton"
+  },
+  {
+    "id": "sprint",
+    "name": "Sprint",
+    "category": "anti-infectives",
+    "generic": "Ceftriaxone",
+    "strengths": ["250 mg", "500 mg", "1 g"],
+    "description": "Highly effective in typhoid fever and one of the most commonly used injectable anti-microbials.",
+    "image": "assets/sprint.jpeg",
+    "alt": "Sprint ceftriaxone injection 1g carton"
+  },
+  {
+    "id": "yampen",
+    "name": "Yampen",
+    "category": "anti-infectives",
+    "generic": "Meropenem USP",
+    "strengths": ["500 mg", "1 g"],
+    "description": "Carbapenem injection supplied as a vial with diluent, manufactured on a dedicated carbapenem plant.",
+    "image": "assets/yampil.jpeg",
+    "alt": "Yampen meropenem 500mg and 1g injection cartons"
+  },
+  {
+    "id": "flemipen",
+    "name": "Flemipen",
+    "category": "anti-infectives",
+    "generic": "Meropenem",
+    "strengths": ["500 mg", "1 g"],
+    "description": "Carbapenem injection for hospital use in severe and multi-drug resistant infection.",
+    "image": "assets/flemipen.jpeg",
+    "alt": "Flemipen meropenem 500mg and 1g I.V. injection cartons"
+  },
+  {
+    "id": "genthate",
+    "name": "Genthate",
+    "category": "anti-infectives",
+    "generic": "Colistimethate Sodium USP",
+    "strengths": ["1 MIU", "2 MIU", "3 MIU", "4.5 MIU"],
+    "description": "I.V. injection or infusion reserved for resistant Gram-negative infection, in four strengths.",
+    "image": "assets/Genthate.jpeg",
+    "alt": "Genthate colistimethate sodium injection cartons"
+  },
+  {
+    "id": "tigewel",
+    "name": "Tigewel",
+    "category": "anti-infectives",
+    "generic": "Tigecycline",
+    "strengths": ["50 mg", "I.V"],
+    "description": "Glycylcycline injection used to treat certain serious bacterial infections.",
+    "image": "assets/tigewel.jpeg",
+    "alt": "Tigewel tigecycline 50mg I.V. injection carton"
+  },
+  {
+    "id": "ekzita",
+    "name": "Ekzita",
+    "category": "pain",
+    "generic": "Etoricoxib",
+    "strengths": ["60 mg", "90 mg", "120 mg"],
+    "description": "Selective COX-2 inhibitor tablets in three strengths, 20 tablets per pack.",
+    "image": "assets/ekzita-120mg.jpeg",
+    "alt": "Ekzita etoricoxib 120mg tablets, 20 tablets"
+  },
+  {
+    "id": "eznokk-n",
+    "name": "Eznokk-N",
+    "category": "pain",
+    "generic": "Esomeprazole + Naproxen",
+    "strengths": ["500 mg / 20 mg"],
+    "description": "Stomach-friendly anti-inflammatory tablet combining naproxen with esomeprazole.",
+    "image": "assets/eznokk-n.jpeg",
+    "alt": "Eznokk-N esomeprazole and naproxen 500/20mg tablets, 10 tablets"
+  },
+  {
+    "id": "jaktab",
+    "name": "Jaktab",
+    "category": "pain",
+    "generic": "Tofacitinib",
+    "strengths": ["5 mg"],
+    "description": "JAK inhibitor tablets for inflammatory and auto-immune conditions, as prescribed by a specialist.",
+    "image": "assets/jaktab.jpeg",
+    "alt": "Jaktab tofacitinib 5mg tablets, 10 tablets"
+  },
+  {
+    "id": "samdix",
+    "name": "Samdix",
+    "category": "pain",
+    "generic": "Sumatriptan + Naproxen Sodium",
+    "strengths": ["85 mg / 500 mg", "6 tablets"],
+    "description": "Dual-action triptan and NSAID tablet for the acute treatment of migraine attacks, with or without aura.",
+    "image": "assets/samdix.jpeg",
+    "alt": "Samdix sumatriptan and naproxen sodium 85/500mg tablets, 6 tablets"
+  },
+  {
+    "id": "easter",
+    "name": "Easter",
+    "category": "womens",
+    "generic": "Estradiol Valerate",
+    "strengths": ["2 mg", "21 tablets"],
+    "description": "Treatment for menopause and hypoestrogenism as prescribed by a physician.",
+    "image": "assets/easter.jpeg",
+    "alt": "Easter estradiol valerate 2mg tablets, 21 tablets"
+  },
+  {
+    "id": "strgyn",
+    "name": "Strgyn",
+    "category": "womens",
+    "generic": "Estradiol Valerate + Norgestrel",
+    "strengths": ["2 mg / 0.5 mg", "21 tablets"],
+    "description": "Hormonal tablets for menstrual irregularities, abnormal uterine bleeding, endometriosis and hormonal imbalance, as directed by a physician.",
+    "image": "assets/strgyn.jpeg",
+    "alt": "Strgyn estradiol valerate 2mg and norgestrel 0.5mg tablets, 1x21 tablets"
+  },
+  {
+    "id": "endostin",
+    "name": "Endostin",
+    "category": "womens",
+    "generic": "Vitex Agnus Castus",
+    "strengths": ["400 mg", "Capsule"],
+    "description": "Vitex Agnus Castus 400mg with Ginkgo Biloba 25mg and Vitamin B6 50mg, used in menstrual disorders including PMS, menopause and endometriosis.",
+    "image": "assets/Edostan.jpeg",
+    "alt": "Endostin vitex agnus castus 400mg capsules"
+  },
+  {
+    "id": "micyst",
+    "name": "Micyst",
+    "category": "womens",
+    "generic": "Myo-Inositol + D-Chiro Inositol",
+    "strengths": ["1000 mg", "20 tablets"],
+    "description": "Myo-Inositol 1000mg, D-Chiro Inositol 25mg and Folic Acid 400mcg — supports healthy ovarian and hormonal function in PCOS.",
+    "image": "assets/micyst.jpeg",
+    "alt": "Micyst myo-inositol, folic acid and D-chiro inositol tablets, 20 tablets"
+  },
+  {
+    "id": "mizex",
+    "name": "Mizex",
+    "category": "womens",
+    "generic": "Herbal reproductive complex",
+    "strengths": ["30 capsules"],
+    "description": "Tribulus terrestris 500mg, Ginseng 200mg and Withania somnifera 100mg with Vitamin E, zinc sulphate and sodium selenite.",
+    "image": "assets/mizex.jpeg",
+    "alt": "Mizex reproductive health capsules, 30 capsules"
+  },
+  {
+    "id": "ligona",
+    "name": "Ligona",
+    "category": "womens",
+    "generic": "L-Carnitine complex sachet",
+    "strengths": ["1725 mg", "15 sachets"],
+    "description": "L-Carnitine 1725mg with Co-Enzyme Q10, selenium, vitamin C, zinc, folic acid and vitamin B12.",
+    "image": "assets/Ligona.jpeg",
+    "alt": "Ligona L-carnitine sachets, 15 sachets"
+  },
+  {
+    "id": "lamim",
+    "name": "LAMiM",
+    "category": "womens",
+    "generic": "L-Carnitine complex sachet",
+    "strengths": ["1725 mg", "10 sachets"],
+    "description": "Supports reproductive health, vitality and cognitive function with L-Carnitine and Co-Enzyme Q10.",
+    "image": "assets/lamim.jpeg",
+    "alt": "LAMiM L-carnitine 1725mg sachets, 10 sachets"
+  },
+  {
+    "id": "telosin",
+    "name": "Telosin",
+    "category": "urology",
+    "generic": "Tamsulosin HCl",
+    "strengths": ["0.4 mg", "2 x 10 caps"],
+    "description": "For the treatment of BPH (benign prostatic hyperplasia).",
+    "image": "assets/TELESIN.jpeg",
+    "alt": "Telosin tamsulosin HCl 0.4mg capsules, 2x10 capsules"
+  },
+  {
+    "id": "zolchem",
+    "name": "Zolchem",
+    "category": "urology",
+    "generic": "Zoledronic Acid",
+    "strengths": ["5 mg / 100 ml", "1 vial"],
+    "description": "I.V. solution for infusion supplied as a single 100ml vial.",
+    "image": "assets/zolchem.jpeg",
+    "alt": "Zolchem zoledronic acid 5mg/100ml I.V. infusion, 1 vial"
+  },
+  {
+    "id": "rictose",
+    "name": "Rictose",
+    "category": "nutrition",
+    "generic": "Iron (as Ferric Carboxymaltose)",
+    "strengths": ["500 mg iron", "10 ml vial"],
+    "description": "Solution for I.V. injection or infusion for rapid correction of iron deficiency.",
+    "image": "assets/rictose.jpeg",
+    "alt": "Rictose ferric carboxymaltose 500mg iron injection, 10ml vial"
+  },
+  {
+    "id": "graytus",
+    "name": "Graytus",
+    "category": "nutrition",
+    "generic": "Glutathione for injection",
+    "strengths": ["600 mg", "I.M / I.V"],
+    "description": "Lyophilized powder with solvent for reconstitution; promotes brighter skin and delays signs of ageing.",
+    "image": "assets/graytus.jpeg",
+    "alt": "Graytus glutathione 600mg lyophilized powder for injection"
+  },
+  {
+    "id": "fegatonil",
+    "name": "Fegatonil",
+    "category": "nutrition",
+    "generic": "Essential Amino Acids + Milk Thistle",
+    "strengths": ["10 g sachet", "20 sachets"],
+    "description": "Nutritional support for liver and overall well-being, with essential amino acids, milk thistle extract, zinc and vitamin C.",
+    "image": "assets/fegatonil.jpeg",
+    "alt": "Fegatonil essential amino acids and milk thistle supplement, 20 sachets"
+  }
+]
