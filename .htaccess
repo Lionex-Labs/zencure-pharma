@@ -16,7 +16,7 @@ RedirectMatch 301 ^/index\.html$ /
 # login lockouts), data/ (seed catalogue) and tests/ are server-side only.
 RedirectMatch 404 ^/(includes|storage|data|tests)(/|$)
 RedirectMatch 404 ^/docs/
-RedirectMatch 404 ^/assets/all in one\.pdf$
+RedirectMatch 404 "^/assets/all in one\.pdf$"
 RedirectMatch 404 ^/README\.md$
 
 <FilesMatch "\.(docx?|xlsx?|psd|ai|sketch)$">
