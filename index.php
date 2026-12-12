@@ -130,9 +130,9 @@
           <span></span>
         </button>
         <nav class="site-nav" aria-label="Primary">
+          <a href="#ceo">CEO message</a>
           <a href="#products">Products</a>
           <a href="#about">About</a>
-          <a href="#ceo">CEO message</a>
           <a href="#contact">Contact</a>
         </nav>
       </div>
@@ -164,56 +164,6 @@
           <p><span>Based in</span> Pakistan</p>
           <p><span>Focus</span> Quality medicines</p>
           <p><span>Partners</span> Clinics &amp; pharmacies</p>
-        </div>
-      </section>
-
-      <section id="products" class="section">
-        <div class="container">
-          <div class="section-head">
-            <p class="eyebrow">Our range</p>
-            <h2>Our products</h2>
-            <p>
-              A growing portfolio across anti-infectives, pain management,
-              women’s health, urology, and nutritional support — supplied to
-              hospitals, clinics, and pharmacies across Pakistan.
-            </p>
-          </div>
-
-          <?= render_products_section() ?>
-
-          <p class="product-count" id="product-count" role="status"></p>
-          <div class="product-more">
-            <button type="button" class="btn btn-primary" id="view-more">View more products</button>
-          </div>
-        </div>
-      </section>
-
-      <section id="about" class="section about">
-        <div class="container about-grid">
-          <div>
-            <p class="eyebrow">About Zencure</p>
-            <h2>A healthcare group working a little better every day.</h2>
-            <p>
-              Zencure Pharmaceuticals is a healthcare group committed to doing
-              their job a little better every day. We strive to relieve suffering
-              and improve quality of life by bringing essential medicines and
-              innovative services to healthcare providers.
-            </p>
-            <p>
-              Based in Pakistan, we work with doctors, hospitals, and pharmacies
-              to supply dependable products that serve real clinical need.
-            </p>
-          </div>
-          <div class="about-notes">
-            <div>
-              <h3>For professionals</h3>
-              <p>Product information and supply support for doctors, hospitals, and pharmacies.</p>
-            </div>
-            <div>
-              <h3>For patients</h3>
-              <p>Use all medicines only as prescribed. This site does not replace medical advice.</p>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -273,6 +223,56 @@
               forward to building a healthier and better tomorrow.
             </p>
           </blockquote>
+        </div>
+      </section>
+
+      <section id="products" class="section">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Our range</p>
+            <h2>Our products</h2>
+            <p>
+              A growing portfolio across anti-infectives, pain management,
+              women’s health, urology, and nutritional support — supplied to
+              hospitals, clinics, and pharmacies across Pakistan.
+            </p>
+          </div>
+
+          <?= render_products_section() ?>
+
+          <p class="product-count" id="product-count" role="status"></p>
+          <div class="product-more">
+            <button type="button" class="btn btn-primary" id="view-more">View more products</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section about">
+        <div class="container about-grid">
+          <div>
+            <p class="eyebrow">About Zencure</p>
+            <h2>A healthcare group working a little better every day.</h2>
+            <p>
+              Zencure Pharmaceuticals is a healthcare group committed to doing
+              their job a little better every day. We strive to relieve suffering
+              and improve quality of life by bringing essential medicines and
+              innovative services to healthcare providers.
+            </p>
+            <p>
+              Based in Pakistan, we work with doctors, hospitals, and pharmacies
+              to supply dependable products that serve real clinical need.
+            </p>
+          </div>
+          <div class="about-notes">
+            <div>
+              <h3>For professionals</h3>
+              <p>Product information and supply support for doctors, hospitals, and pharmacies.</p>
+            </div>
+            <div>
+              <h3>For patients</h3>
+              <p>Use all medicines only as prescribed. This site does not replace medical advice.</p>
+            </div>
+          </div>
         </div>
       </section>
 
