@@ -11,6 +11,14 @@ require __DIR__ . '/../includes/admin.php';
 header('X-Robots-Tag: noindex, nofollow');
 header('Cache-Control: no-store');
 
+// "/admin" (no trailing slash) breaks the session cookie and relative links: send it to "/admin/".
+$reqPath = (string) parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
+if ($reqPath !== '' && substr($reqPath, -1) !== '/' && basename($reqPath) !== 'index.php') {
+    $qs = (string) ($_SERVER['QUERY_STRING'] ?? '');
+    header('Location: ' . $reqPath . '/' . ($qs === '' ? '' : '?' . $qs), true, 301);
+    exit;
+}
+
 admin_start_session();
 
 $ip = $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';

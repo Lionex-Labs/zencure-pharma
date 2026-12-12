@@ -110,10 +110,13 @@ function admin_start_session(): void
     }
     $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
         || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+    // Scope the cookie to the folder the admin actually lives in (works in a subfolder too).
+    $dir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/admin/index.php'));
+    $cookiePath = rtrim($dir, '/') . '/';
     session_name('zc_admin');
     session_set_cookie_params([
         'lifetime' => 0,
-        'path' => '/admin/',
+        'path' => $cookiePath,
         'secure' => $https,
         'httponly' => true,
         'samesite' => 'Strict',
