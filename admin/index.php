@@ -17,7 +17,6 @@ $ip = $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $action = (string) ($_POST['action'] ?? $_GET['action'] ?? 'list');
 $errors = [];
-$generatedHash = null;
 
 function redirect_to(string $query = ''): void
 {
@@ -30,24 +29,12 @@ function flash(string $msg): void
     $_SESSION['flash'] = $msg;
 }
 
-/* ---- Not configured: offer a hash generator (stores nothing) -------------- */
-if (admin_password_hash() === null) {
-    if ($method === 'POST' && $action === 'hash') {
-        $pw = (string) ($_POST['password'] ?? '');
-        if (strlen($pw) < 10) {
-            $errors[] = 'Use at least 10 characters.';
-        } else {
-            $generatedHash = password_hash($pw, PASSWORD_DEFAULT);
-        }
-    }
-    $view = 'setup';
-}
 /* ---- Login / logout -------------------------------------------------------- */
-elseif (!admin_logged_in()) {
+if (!admin_logged_in()) {
     if ($method === 'POST' && $action === 'login') {
         if (!csrf_valid($_POST['csrf'] ?? null)) {
             $errors[] = 'Your session expired, please try again.';
-        } elseif (($err = attempt_login((string) ($_POST['password'] ?? ''), $ip)) !== null) {
+        } elseif (($err = attempt_login((string) ($_POST['username'] ?? ''), (string) ($_POST['password'] ?? ''), $ip)) !== null) {
             $errors[] = $err;
         } else {
             redirect_to();
@@ -61,6 +48,7 @@ elseif (!admin_logged_in()) {
     }
 
     $products = load_products();
+    $mustChange = load_admin_user()['must_change'];
 
     if ($method === 'POST' && $action === 'logout') {
         $_SESSION = [];
@@ -68,7 +56,25 @@ elseif (!admin_logged_in()) {
         redirect_to();
     }
 
-    if ($method === 'POST' && $action === 'delete') {
+    if ($method === 'POST' && $action === 'account') {
+        $err = change_admin_credentials(
+            (string) ($_POST['current'] ?? ''),
+            (string) ($_POST['username'] ?? ''),
+            (string) ($_POST['new'] ?? ''),
+            (string) ($_POST['confirm'] ?? '')
+        );
+        if ($err === null) {
+            flash('Login details updated.');
+            redirect_to();
+        }
+        $errors[] = $err;
+        $view = 'account';
+    } elseif ($mustChange || $action === 'account') {
+        // Default login still in use: nothing else is reachable until it is changed.
+        $view = 'account';
+    }
+
+    if (!isset($view) && $method === 'POST' && $action === 'delete') {
         $i = find_product($products, (string) ($_POST['id'] ?? ''));
         if ($i !== null) {
             $removed = $products[$i];
@@ -80,7 +86,7 @@ elseif (!admin_logged_in()) {
         redirect_to();
     }
 
-    if ($method === 'POST' && $action === 'save') {
+    if (!isset($view) && $method === 'POST' && $action === 'save') {
         $id = (string) ($_POST['id'] ?? '');
         $index = $id === '' ? null : find_product($products, $id);
         if ($id !== '' && $index === null) {
@@ -172,6 +178,7 @@ function admin_img(string $src): string
     <?php if (admin_logged_in()): ?>
       <nav>
         <a href="../#products" target="_blank" rel="noopener">View site ↗</a>
+        <a href="?action=account">Account</a>
         <form method="post">
           <input type="hidden" name="csrf" value="<?= h($csrf) ?>" />
           <button name="action" value="logout" class="link">Log out</button>
@@ -186,23 +193,21 @@ function admin_img(string $src): string
       <div class="errors" role="alert"><?php foreach ($errors as $e): ?><p><?= h($e) ?></p><?php endforeach; ?></div>
     <?php endif; ?>
 
-    <?php if ($view === 'setup'): ?>
+    <?php if ($view === 'account'): ?>
       <section class="card narrow">
-        <h1>Set up the admin password</h1>
-        <p>The admin panel is not configured yet. Choose a password and generate its hash below
-          (nothing is saved by this form).</p>
-        <form method="post">
-          <label>New password <input type="password" name="password" minlength="10" required autocomplete="new-password" /></label>
-          <button name="action" value="hash" class="btn">Generate password hash</button>
-        </form>
-        <?php if ($generatedHash): ?>
-          <p>Now create the file <code>includes/config.php</code> on the server (e.g. in Hostinger File Manager) with:</p>
-          <pre>&lt;?php
-return [
-    'admin_password_hash' =&gt; '<?= h($generatedHash) ?>',
-];</pre>
-          <p>Then reload this page and log in with the password you chose.</p>
+        <h1>Change login details</h1>
+        <?php if ($mustChange): ?>
+          <p>You are using the default login. Choose your own username and password to continue.</p>
         <?php endif; ?>
+        <form method="post">
+          <input type="hidden" name="csrf" value="<?= h($csrf) ?>" />
+          <label>Current password <input type="password" name="current" required autocomplete="current-password" /></label>
+          <label>Username <input name="username" value="<?= h((string) ($_POST['username'] ?? load_admin_user()['username'])) ?>" minlength="3" maxlength="32" required autocomplete="username" /></label>
+          <label>New password <small>at least <?= ZC_MIN_PASSWORD_LENGTH ?> characters</small> <input type="password" name="new" minlength="<?= ZC_MIN_PASSWORD_LENGTH ?>" required autocomplete="new-password" /></label>
+          <label>Confirm new password <input type="password" name="confirm" minlength="<?= ZC_MIN_PASSWORD_LENGTH ?>" required autocomplete="new-password" /></label>
+          <button name="action" value="account" class="btn">Save login details</button>
+          <?php if (!$mustChange): ?> <a href="./">Cancel</a><?php endif; ?>
+        </form>
       </section>
 
     <?php elseif ($view === 'login'): ?>
@@ -210,7 +215,8 @@ return [
         <h1>Log in</h1>
         <form method="post">
           <input type="hidden" name="csrf" value="<?= h($csrf) ?>" />
-          <label>Password <input type="password" name="password" required autofocus autocomplete="current-password" /></label>
+          <label>Username <input name="username" required autofocus autocomplete="username" /></label>
+          <label>Password <input type="password" name="password" required autocomplete="current-password" /></label>
           <button name="action" value="login" class="btn">Log in</button>
         </form>
       </section>
