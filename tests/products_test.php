@@ -152,14 +152,33 @@ check(change_admin_credentials(ZC_DEFAULT_PASSWORD, 'b!', 'a-long-password', 'a-
 check(change_admin_credentials(ZC_DEFAULT_PASSWORD, 'boss', 'short', 'short') !== null, 'short password rejected');
 check(change_admin_credentials(ZC_DEFAULT_PASSWORD, 'boss', 'a-long-password', 'different-one') !== null, 'mismatched confirmation rejected');
 check(load_admin_user()['must_change'] === true, 'failed changes leave the default login in place');
+check(admin_logged_in(), 'logged in before password change');
+$oldSession = $_SESSION;
 check(change_admin_credentials(ZC_DEFAULT_PASSWORD, 'boss', 'correct horse', 'correct horse') === null, 'credentials changed');
+check(admin_logged_in(), 'the session that changed the password stays logged in');
+$newSession = $_SESSION;
+$_SESSION = $oldSession;
+check(!admin_logged_in(), 'old session is rejected after a password change');
+$_SESSION = $newSession;
 check(load_admin_user()['must_change'] === false && load_admin_user()['username'] === 'boss', 'new username saved, no longer forced to change');
 $_SESSION = [];
 check(attempt_login('admin', ZC_DEFAULT_PASSWORD, '1.2.3.4') !== null, 'default login stops working after change');
 check(attempt_login('Boss', 'correct horse', '1.2.3.4') === null, 'new login works (username case-insensitive)');
 
+$_SESSION = $newSession;
 unlink(admin_user_file());
+check(!admin_logged_in(), 'session is rejected after the login is reset');
 check(load_admin_user()['username'] === 'admin' && load_admin_user()['must_change'], 'deleting the file resets to the default login');
+
+file_put_contents(admin_user_file(), '{not json');
+$threw = false;
+try {
+    load_admin_user();
+} catch (RuntimeException $e) {
+    $threw = true;
+}
+check($threw && file_get_contents(admin_user_file()) === '{not json', 'corrupt admin file is not overwritten with the default');
+unlink(admin_user_file());
 
 $_SESSION = [];
 for ($i = 0; $i < ZC_MAX_LOGIN_ATTEMPTS; $i++) {

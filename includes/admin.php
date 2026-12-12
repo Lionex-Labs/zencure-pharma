@@ -37,7 +37,11 @@ function save_admin_user(array $user): void
         'hash' => (string) $user['hash'],
         'must_change' => (bool) $user['must_change'],
     ];
-    if (file_put_contents(admin_user_file(), json_encode($user, JSON_PRETTY_PRINT), LOCK_EX) === false) {
+    // Atomic write (temp file + rename) so a concurrent reader never sees a half-written file.
+    $file = admin_user_file();
+    $tmp = $file . '.' . bin2hex(random_bytes(4)) . '.tmp';
+    if (file_put_contents($tmp, json_encode($user, JSON_PRETTY_PRINT), LOCK_EX) === false || !rename($tmp, $file)) {
+        @unlink($tmp);
         throw new RuntimeException('Cannot write admin user.');
     }
 }
@@ -49,10 +53,15 @@ function save_admin_user(array $user): void
  */
 function load_admin_user(): array
 {
-    $raw = @file_get_contents(admin_user_file());
-    $data = $raw === false ? null : json_decode($raw, true);
-    if (is_array($data) && is_string($data['username'] ?? null) && is_string($data['hash'] ?? null) && $data['hash'] !== '') {
-        return ['username' => $data['username'], 'hash' => $data['hash'], 'must_change' => !empty($data['must_change'])];
+    $file = admin_user_file();
+    if (is_file($file)) {
+        // Never fall back to the public default when an existing file is unreadable or corrupt.
+        $raw = @file_get_contents($file);
+        $data = $raw === false ? null : json_decode($raw, true);
+        if (is_array($data) && is_string($data['username'] ?? null) && is_string($data['hash'] ?? null) && $data['hash'] !== '') {
+            return ['username' => $data['username'], 'hash' => $data['hash'], 'must_change' => !empty($data['must_change'])];
+        }
+        throw new RuntimeException('Admin user file exists but cannot be read. Fix or delete storage/admin-user.json.');
     }
     $user = [
         'username' => ZC_DEFAULT_USERNAME,
@@ -83,7 +92,14 @@ function change_admin_credentials(string $current, string $username, string $new
     if ($new === ZC_DEFAULT_PASSWORD) {
         return 'Choose a password different from the default one.';
     }
-    save_admin_user(['username' => $username, 'hash' => password_hash($new, PASSWORD_DEFAULT), 'must_change' => false]);
+    $newUser = ['username' => $username, 'hash' => password_hash($new, PASSWORD_DEFAULT), 'must_change' => false];
+    $wasLoggedIn = admin_logged_in();
+    save_admin_user($newUser);
+    if ($wasLoggedIn) {
+        // Keep this session valid; every other session bound to the old hash is now rejected.
+        session_regenerate_id(true);
+        $_SESSION['admin_hash'] = $newUser['hash'];
+    }
     return null;
 }
 
@@ -114,7 +130,15 @@ function admin_start_session(): void
 
 function admin_logged_in(): bool
 {
-    return !empty($_SESSION['admin']);
+    if (empty($_SESSION['admin']) || !is_string($_SESSION['admin_hash'] ?? null)) {
+        return false;
+    }
+    // Session is bound to the current credential hash: changing or resetting the login ends old sessions.
+    try {
+        return hash_equals(load_admin_user()['hash'], $_SESSION['admin_hash']);
+    } catch (RuntimeException $e) {
+        return false;
+    }
 }
 
 function csrf_token(): string
@@ -210,5 +234,6 @@ function attempt_login(string $username, string $password, string $ip): ?string
     clear_failed_logins($ip);
     session_regenerate_id(true);
     $_SESSION['admin'] = true;
+    $_SESSION['admin_hash'] = $user['hash'];
     return null;
 }
