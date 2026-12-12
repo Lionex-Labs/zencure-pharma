@@ -218,5 +218,45 @@
     "description": "Nutritional support for liver and overall well-being, with essential amino acids, milk thistle extract, zinc and vitamin C.",
     "image": "assets/fegatonil.jpeg",
     "alt": "Fegatonil essential amino acids and milk thistle supplement, 20 sachets"
+  },
+  {
+    "id": "v-pure",
+    "name": "V-Pure",
+    "category": "womens",
+    "generic": "Feminine Intimate Wash (Lactic Acid, pH 3.8)",
+    "strengths": ["120 ml", "For external use only"],
+    "description": "Gynecologist-developed intimate wash with a lactic acid formula that maintains natural pH 3.8, helps prevent infections and soothes itching and irritation.",
+    "image": "assets/v-pure.jpeg",
+    "alt": "V-Pure feminine intimate wash pH 3.8, 120ml carton"
+  },
+  {
+    "id": "zenca",
+    "name": "Zenca",
+    "category": "womens",
+    "generic": "B-Complex + Inositol + Alpha Lipoic Acid + Omega-3",
+    "strengths": ["30 tablets", "Dietary supplement"],
+    "description": "Nutritional support for women's wellness: hormonal balance, menstrual irregularities, PCOS, fertility and pregnancy planning.",
+    "image": "assets/zenca.jpeg",
+    "alt": "Zenca B-complex, inositol, alpha lipoic acid and omega-3 tablets, 30 tablets"
+  },
+  {
+    "id": "tafil",
+    "name": "Tafil",
+    "category": "urology",
+    "generic": "Tadalafil",
+    "strengths": ["5 mg", "3 x 10 tablets"],
+    "description": "Film-coated tablets for erectile dysfunction and the symptoms of BPH.",
+    "image": "assets/tafil.jpeg",
+    "alt": "Tafil tadalafil 5mg film-coated tablets, 3x10 tablets"
+  },
+  {
+    "id": "zencure",
+    "name": "ZenCure",
+    "category": "nutrition",
+    "generic": "Biotin + Collagen + Q10 + Vitamin C & E",
+    "strengths": ["30 tablets", "Dietary supplement"],
+    "description": "Advanced formula for healthy hair, skin and nails, with anti-ageing support.",
+    "image": "assets/zencure-tablet.jpeg",
+    "alt": "ZenCure biotin, collagen, Q10, vitamin C and E tablets, 30 tablets"
   }
 ]

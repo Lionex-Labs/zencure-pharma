@@ -37,7 +37,7 @@ $png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42m
 
 /* ---- Seed catalogue -------------------------------------------------------- */
 $seed = load_products();
-check(count($seed) === 22, 'seed has 22 products, got ' . count($seed));
+check(count($seed) === 26, 'seed has 26 products, got ' . count($seed));
 $names = array_column($seed, 'name');
 foreach (['Meca', 'HS Forte', 'Karnova'] as $removed) {
     check(!in_array($removed, $names, true), "$removed is removed from the catalogue");
@@ -56,7 +56,7 @@ $edited = $seed;
 array_pop($edited);
 save_products($edited);
 check(is_file(zc_path('store')), 'save creates storage file');
-check(count(load_products()) === 21, 'load reads saved catalogue instead of seed');
+check(count(load_products()) === 25, 'load reads saved catalogue instead of seed');
 check(glob(dirname(zc_path('store')) . '/*.tmp') === [], 'no temp files left behind');
 
 /* ---- Validation ------------------------------------------------------------ */
@@ -98,11 +98,11 @@ include $root . '/index.php';
 $page = ob_get_clean();
 zc_set_paths(['store' => $tmp . '/storage/products.json']);
 check(str_starts_with($page, '<!DOCTYPE html>'), 'index.php starts with doctype');
-check(substr_count($page, 'class="product-card"') === 22, 'home page renders 22 products');
+check(substr_count($page, 'class="product-card"') === 26, 'home page renders 26 products');
 foreach (['Meca', 'HS Forte', 'Karnova'] as $removed) {
     check(!str_contains($page, "<h3>$removed</h3>"), "home page no longer shows $removed");
 }
-check(str_contains($page, 'data-filter="nutrition" aria-pressed="false">Nutrition &amp; Support <span class="chip-count">3</span>'), 'nutrition chip count is 3');
+check(str_contains($page, 'data-filter="nutrition" aria-pressed="false">Nutrition &amp; Support <span class="chip-count">4</span>'), 'nutrition chip count is 4');
 
 /* ---- Image uploads --------------------------------------------------------- */
 $copy = static fn ($from, $to) => copy($from, $to);

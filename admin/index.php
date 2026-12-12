@@ -231,22 +231,24 @@ function admin_img(string $src): string
 
     <?php elseif ($view === 'form'): ?>
       <section class="card">
-        <p><a href="./">← All products</a></p>
+        <p class="back"><a href="./">← All products</a></p>
         <h1><?= $form['id'] === '' ? 'Add product' : 'Edit ' . h($form['name']) ?></h1>
         <form method="post" enctype="multipart/form-data" class="product-form">
           <input type="hidden" name="csrf" value="<?= h($csrf) ?>" />
           <input type="hidden" name="id" value="<?= h($form['id']) ?>" />
           <input type="hidden" name="MAX_FILE_SIZE" value="<?= ZC_MAX_IMAGE_BYTES ?>" />
 
-          <label>Name * <input name="name" value="<?= h($form['name']) ?>" maxlength="80" required /></label>
-          <label>Category *
-            <select name="category" required>
-              <option value="">Choose…</option>
-              <?php foreach (ZC_CATEGORIES as $key => $label): ?>
-                <option value="<?= h($key) ?>" <?= $form['category'] === $key ? 'selected' : '' ?>><?= h($label) ?></option>
-              <?php endforeach; ?>
-            </select>
-          </label>
+          <div class="row-2">
+            <label>Name * <input name="name" value="<?= h($form['name']) ?>" maxlength="80" required /></label>
+            <label>Category *
+              <select name="category" required>
+                <option value="">Choose…</option>
+                <?php foreach (ZC_CATEGORIES as $key => $label): ?>
+                  <option value="<?= h($key) ?>" <?= $form['category'] === $key ? 'selected' : '' ?>><?= h($label) ?></option>
+                <?php endforeach; ?>
+              </select>
+            </label>
+          </div>
           <label>Generic / composition <input name="generic" value="<?= h($form['generic']) ?>" maxlength="160" /></label>
           <label>Strengths / pack sizes <small>one per line, e.g. “500 mg”</small>
             <textarea name="strengths" rows="3"><?= h(implode("\n", $form['strengths'])) ?></textarea>
@@ -255,17 +257,35 @@ function admin_img(string $src): string
 
           <fieldset>
             <legend>Image</legend>
-            <?php if ($form['image'] !== ''): ?>
-              <img class="preview" src="<?= h(admin_img($form['image'])) ?>" alt="" />
-              <label class="inline"><input type="checkbox" name="remove_image" value="1" /> Remove current image</label>
-            <?php endif; ?>
-            <label><?= $form['image'] !== '' ? 'Replace with' : 'Upload' ?> (JPG, PNG or WebP, max 5 MB)
-              <input type="file" name="image" accept="image/jpeg,image/png,image/webp" />
-            </label>
-            <label>Image description (for accessibility &amp; SEO) <input name="alt" value="<?= h($form['alt']) ?>" maxlength="200" /></label>
+            <div class="image-field" data-image-field data-max-bytes="<?= ZC_MAX_IMAGE_BYTES ?>">
+              <div class="image-preview<?= $form['image'] === '' ? ' is-empty' : '' ?>">
+                <img data-preview src="<?= $form['image'] === '' ? '' : h(admin_img($form['image'])) ?>" alt=""<?= $form['image'] === '' ? ' hidden' : '' ?> />
+                <span data-preview-empty<?= $form['image'] === '' ? '' : ' hidden' ?>>No image yet</span>
+              </div>
+              <div class="image-controls">
+                <label class="dropzone" data-dropzone>
+                  <input type="file" name="image" class="sr-only" accept="image/jpeg,image/png,image/webp" data-file />
+                  <span class="dz-icon" aria-hidden="true">⇪</span>
+                  <span class="dz-text">
+                    <strong><?= $form['image'] !== '' ? 'Replace image' : 'Upload image' ?></strong>
+                    <span>Click to choose, or drag a file here</span>
+                    <small>JPG, PNG or WebP · max 5 MB</small>
+                  </span>
+                </label>
+                <p class="file-chosen" data-file-name hidden></p>
+                <p class="file-error" data-file-error role="alert" hidden></p>
+                <?php if ($form['image'] !== ''): ?>
+                  <label class="inline" data-remove-wrap><input type="checkbox" name="remove_image" value="1" data-remove /> Remove current image</label>
+                <?php endif; ?>
+              </div>
+            </div>
+            <label>Image description <small>for accessibility &amp; SEO</small> <input name="alt" value="<?= h($form['alt']) ?>" maxlength="200" /></label>
           </fieldset>
 
-          <button name="action" value="save" class="btn"><?= $form['id'] === '' ? 'Add product' : 'Save changes' ?></button>
+          <div class="form-actions">
+            <button name="action" value="save" class="btn"><?= $form['id'] === '' ? 'Add product' : 'Save changes' ?></button>
+            <a class="btn btn-ghost" href="./">Cancel</a>
+          </div>
         </form>
       </section>
 
@@ -275,28 +295,40 @@ function admin_img(string $src): string
           <h1>Products <span class="count"><?= count($products) ?></span></h1>
           <a class="btn" href="?action=add">+ Add product</a>
         </div>
+        <div class="toolbar" data-toolbar hidden>
+          <input type="search" class="search" placeholder="Search by name or composition…" aria-label="Search products" data-search autocomplete="off" />
+          <select aria-label="Filter by category" data-category-filter>
+            <option value="">All categories</option>
+            <?php foreach (ZC_CATEGORIES as $key => $label): ?>
+              <option value="<?= h($key) ?>"><?= h($label) ?></option>
+            <?php endforeach; ?>
+          </select>
+          <span class="result-count" data-result-count aria-live="polite"></span>
+        </div>
         <table>
           <thead><tr><th></th><th>Name</th><th>Category</th><th></th></tr></thead>
           <tbody>
             <?php foreach (sorted_products($products) as $p): ?>
-              <tr>
-                <td class="thumb"><?php if (($p['image'] ?? '') !== ''): ?><img src="<?= h(admin_img($p['image'])) ?>" alt="" loading="lazy" /><?php endif; ?></td>
+              <tr data-row data-category="<?= h($p['category'] ?? '') ?>" data-text="<?= h(mb_strtolower(($p['name'] ?? '') . ' ' . ($p['generic'] ?? '') . ' ' . implode(' ', $p['strengths'] ?? []))) ?>">
+                <td class="thumb"><?php if (($p['image'] ?? '') !== ''): ?><img src="<?= h(admin_img($p['image'])) ?>" alt="" loading="lazy" /><?php else: ?><span class="thumb-empty" aria-hidden="true"></span><?php endif; ?></td>
                 <td><strong><?= h($p['name']) ?></strong><br /><small><?= h($p['generic'] ?? '') ?></small></td>
-                <td><?= h(ZC_CATEGORIES[$p['category']] ?? $p['category']) ?></td>
+                <td><span class="badge"><?= h(ZC_CATEGORIES[$p['category']] ?? $p['category']) ?></span></td>
                 <td class="actions">
-                  <a href="?action=edit&amp;id=<?= urlencode($p['id']) ?>">Edit</a>
+                  <a class="btn-sm" href="?action=edit&amp;id=<?= urlencode($p['id']) ?>">Edit</a>
                   <form method="post" onsubmit="return confirm(<?= h(json_encode('Delete ' . $p['name'] . '? This cannot be undone.')) ?>);">
                     <input type="hidden" name="csrf" value="<?= h($csrf) ?>" />
                     <input type="hidden" name="id" value="<?= h($p['id']) ?>" />
-                    <button name="action" value="delete" class="link danger">Delete</button>
+                    <button name="action" value="delete" class="btn-sm btn-danger">Delete</button>
                   </form>
                 </td>
               </tr>
             <?php endforeach; ?>
           </tbody>
         </table>
+        <p class="empty" data-empty hidden>No products match your search.</p>
       </section>
     <?php endif; ?>
   </main>
+  <script src="admin.js" defer></script>
 </body>
 </html>
