@@ -840,6 +840,23 @@ h2 {
   text-decoration: underline;
 }
 
+.footer-credit {
+  margin-top: 16px;
+  margin-bottom: 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.footer-credit a {
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.footer-credit a:hover {
+  text-decoration: underline;
+}
+
 /* ---- Legal pages ---- */
 .legal-hero {
   padding: 64px 0 28px;

@@ -371,6 +371,7 @@
           <a href="terms.html">Terms of Use</a>
         </nav>
       </div>
+      <p class="container footer-credit">Built with love by <a href="http://lionexlabs.com/" target="_blank" rel="noopener noreferrer">Lionex Labs</a></p>
     </footer>
 
     <!-- Floating WhatsApp Button -->
