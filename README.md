@@ -21,6 +21,10 @@ The product list on the home page (`index.php`) is managed at **`/admin/`**.
 **Forgot the password?** Delete `storage/admin-user.json` (Hostinger File Manager or
 locally). The default login (`admin` / `admin123`) comes back and must be changed again.
 
+### Deployment
+
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for deploying to Hostinger.
+
 ### Tests
 
 ```
