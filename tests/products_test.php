@@ -18,7 +18,6 @@ zc_set_paths([
     'store' => $tmp . '/storage/products.json',
     'uploads' => $tmp . '/uploads',
     'uploads_url' => 'uploads/products',
-    'config' => $tmp . '/config.php',
 ]);
 
 $failures = 0;
@@ -135,22 +134,39 @@ delete_uploaded_image($url);
 check(!is_file($tmp . '/uploads/' . basename((string) $url)), 'uploaded image deleted');
 
 /* ---- Auth ------------------------------------------------------------------ */
-check(admin_password_hash() === null, 'no config means not configured');
-check(attempt_login('anything', '1.2.3.4') !== null, 'login refused when not configured');
+check(!is_file(admin_user_file()), 'no admin user file before first use');
+$u = load_admin_user();
+check($u['username'] === 'admin' && $u['must_change'] === true, 'default admin user is created and must change');
+check(is_file(admin_user_file()), 'default admin user is stored in a file');
+check(password_verify(ZC_DEFAULT_PASSWORD, $u['hash']) && $u['hash'] !== ZC_DEFAULT_PASSWORD, 'default password is stored hashed');
 
-file_put_contents($tmp . '/config.php', "<?php return ['admin_password_hash' => " . var_export(password_hash('correct horse', PASSWORD_DEFAULT), true) . '];');
-check(attempt_login('wrong', '1.2.3.4') === 'Incorrect password.', 'wrong password rejected');
-check(empty($_SESSION['admin']), 'wrong password does not log in');
-check(attempt_login('correct horse', '1.2.3.4') === null, 'right password accepted');
-check(!empty($_SESSION['admin']), 'right password logs in');
+check(attempt_login('admin', 'wrong', '1.2.3.4') === 'Incorrect username or password.', 'wrong password rejected');
+check(attempt_login('nobody', ZC_DEFAULT_PASSWORD, '1.2.3.4') === 'Incorrect username or password.', 'wrong username rejected');
+check(empty($_SESSION['admin']), 'bad credentials do not log in');
+check(attempt_login('admin', ZC_DEFAULT_PASSWORD, '1.2.3.4') === null, 'default login accepted');
+check(!empty($_SESSION['admin']), 'default login logs in');
 check(!login_locked('1.2.3.4'), 'successful login clears failures');
+
+check(change_admin_credentials('wrong', 'boss', 'a-long-password', 'a-long-password') === 'Current password is incorrect.', 'change needs current password');
+check(change_admin_credentials(ZC_DEFAULT_PASSWORD, 'b!', 'a-long-password', 'a-long-password') !== null, 'invalid username rejected');
+check(change_admin_credentials(ZC_DEFAULT_PASSWORD, 'boss', 'short', 'short') !== null, 'short password rejected');
+check(change_admin_credentials(ZC_DEFAULT_PASSWORD, 'boss', 'a-long-password', 'different-one') !== null, 'mismatched confirmation rejected');
+check(load_admin_user()['must_change'] === true, 'failed changes leave the default login in place');
+check(change_admin_credentials(ZC_DEFAULT_PASSWORD, 'boss', 'correct horse', 'correct horse') === null, 'credentials changed');
+check(load_admin_user()['must_change'] === false && load_admin_user()['username'] === 'boss', 'new username saved, no longer forced to change');
+$_SESSION = [];
+check(attempt_login('admin', ZC_DEFAULT_PASSWORD, '1.2.3.4') !== null, 'default login stops working after change');
+check(attempt_login('Boss', 'correct horse', '1.2.3.4') === null, 'new login works (username case-insensitive)');
+
+unlink(admin_user_file());
+check(load_admin_user()['username'] === 'admin' && load_admin_user()['must_change'], 'deleting the file resets to the default login');
 
 $_SESSION = [];
 for ($i = 0; $i < ZC_MAX_LOGIN_ATTEMPTS; $i++) {
-    attempt_login('wrong', '5.6.7.8');
+    attempt_login('admin', 'wrong', '5.6.7.8');
 }
 check(login_locked('5.6.7.8'), 'locked after max failed attempts');
-check(str_contains((string) attempt_login('correct horse', '5.6.7.8'), 'Too many'), 'even right password refused while locked');
+check(str_contains((string) attempt_login('admin', ZC_DEFAULT_PASSWORD, '5.6.7.8'), 'Too many'), 'even right password refused while locked');
 check(empty($_SESSION['admin']), 'locked client not logged in');
 check(!login_locked('9.9.9.9'), 'lockout is per client');
 check(!login_locked('5.6.7.8', time() + ZC_LOCKOUT_SECONDS), 'lockout expires');

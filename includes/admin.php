@@ -1,10 +1,12 @@
 <?php
 /**
- * Admin authentication: single shared password, PHP session, CSRF tokens
+ * Admin authentication: one username + password, PHP session, CSRF tokens
  * and a simple per-IP lockout after repeated failed logins.
  *
- * The password hash lives in includes/config.php, which is NOT tracked in git
- * (see includes/config.example.php). Create it on the server once.
+ * The login lives in storage/admin-user.json (git-ignored, never web-readable).
+ * On first use it is created with a default login (admin / admin123) that must
+ * be changed after the first sign-in. To reset a forgotten password, delete
+ * storage/admin-user.json: the default login comes back.
  */
 
 declare(strict_types=1);
@@ -15,19 +17,74 @@ const ZC_MAX_LOGIN_ATTEMPTS = 5;
 const ZC_LOCKOUT_SECONDS = 15 * 60;
 const ZC_SESSION_IDLE_SECONDS = 2 * 60 * 60;
 
-function admin_config_file(): string
+const ZC_DEFAULT_USERNAME = 'admin';
+const ZC_DEFAULT_PASSWORD = 'admin123';
+const ZC_MIN_PASSWORD_LENGTH = 10;
+
+function admin_user_file(): string
 {
-    return zc_path('config');
+    return dirname(zc_path('store')) . '/admin-user.json';
 }
 
-function admin_password_hash(): ?string
+function save_admin_user(array $user): void
 {
-    if (!is_file(admin_config_file())) {
-        return null;
+    $dir = dirname(admin_user_file());
+    if (!is_dir($dir) && !@mkdir($dir, 0755, true) && !is_dir($dir)) {
+        throw new RuntimeException('Cannot create storage directory.');
     }
-    $config = require admin_config_file();
-    $hash = is_array($config) ? ($config['admin_password_hash'] ?? '') : '';
-    return is_string($hash) && $hash !== '' ? $hash : null;
+    $user = [
+        'username' => (string) $user['username'],
+        'hash' => (string) $user['hash'],
+        'must_change' => (bool) $user['must_change'],
+    ];
+    if (file_put_contents(admin_user_file(), json_encode($user, JSON_PRETTY_PRINT), LOCK_EX) === false) {
+        throw new RuntimeException('Cannot write admin user.');
+    }
+}
+
+/**
+ * The admin login. Created with the default credentials if it does not exist yet.
+ *
+ * @return array{username:string,hash:string,must_change:bool}
+ */
+function load_admin_user(): array
+{
+    $raw = @file_get_contents(admin_user_file());
+    $data = $raw === false ? null : json_decode($raw, true);
+    if (is_array($data) && is_string($data['username'] ?? null) && is_string($data['hash'] ?? null) && $data['hash'] !== '') {
+        return ['username' => $data['username'], 'hash' => $data['hash'], 'must_change' => !empty($data['must_change'])];
+    }
+    $user = [
+        'username' => ZC_DEFAULT_USERNAME,
+        'hash' => password_hash(ZC_DEFAULT_PASSWORD, PASSWORD_DEFAULT),
+        'must_change' => true,
+    ];
+    save_admin_user($user);
+    return $user;
+}
+
+/** @return string|null error message, or null when changed */
+function change_admin_credentials(string $current, string $username, string $new, string $confirm): ?string
+{
+    $user = load_admin_user();
+    if (!password_verify($current, $user['hash'])) {
+        return 'Current password is incorrect.';
+    }
+    $username = trim($username);
+    if (!preg_match('/^[A-Za-z0-9._-]{3,32}$/', $username)) {
+        return 'Username must be 3–32 characters: letters, numbers, dot, dash or underscore.';
+    }
+    if (strlen($new) < ZC_MIN_PASSWORD_LENGTH) {
+        return 'New password must be at least ' . ZC_MIN_PASSWORD_LENGTH . ' characters.';
+    }
+    if ($new !== $confirm) {
+        return 'The new passwords do not match.';
+    }
+    if ($new === ZC_DEFAULT_PASSWORD) {
+        return 'Choose a password different from the default one.';
+    }
+    save_admin_user(['username' => $username, 'hash' => password_hash($new, PASSWORD_DEFAULT), 'must_change' => false]);
+    return null;
 }
 
 function admin_start_session(): void
@@ -137,18 +194,18 @@ function clear_failed_logins(string $ip): void
 /**
  * @return string|null error message, or null on success
  */
-function attempt_login(string $password, string $ip): ?string
+function attempt_login(string $username, string $password, string $ip): ?string
 {
-    $hash = admin_password_hash();
-    if ($hash === null) {
-        return 'Admin password is not configured yet.';
-    }
     if (login_locked($ip)) {
         return 'Too many failed attempts. Try again in 15 minutes.';
     }
-    if (!password_verify($password, $hash)) {
+    $user = load_admin_user();
+    // Always check the password so timing does not reveal whether the username exists.
+    $passwordOk = password_verify($password, $user['hash']);
+    $usernameOk = hash_equals(strtolower($user['username']), strtolower(trim($username)));
+    if (!$passwordOk || !$usernameOk) {
         record_failed_login($ip);
-        return 'Incorrect password.';
+        return 'Incorrect username or password.';
     }
     clear_failed_logins($ip);
     session_regenerate_id(true);

@@ -38,7 +38,6 @@ function &zc_paths(): array
         'store' => ZC_ROOT . '/storage/products.json',
         'uploads' => ZC_ROOT . '/uploads/products',
         'uploads_url' => 'uploads/products',
-        'config' => __DIR__ . '/config.php',
     ];
     return $paths;
 }
